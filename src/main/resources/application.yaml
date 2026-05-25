@@ -1,0 +1,22 @@
+# src/main/resources/application.yml
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/project-microservices-structure/microservices-config.git
+          default-label: master
+          clone-on-start: true
+          timeout: 10
+
+server:
+  port: 8888
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.config: DEBUG
